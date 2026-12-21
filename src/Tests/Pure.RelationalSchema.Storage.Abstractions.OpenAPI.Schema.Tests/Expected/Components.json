@@ -1,0 +1,140 @@
+{
+  "ICell": {
+    "type": "object",
+    "properties": {
+      "value": {
+        "type": "string"
+      }
+    }
+  },
+  "IColumn": {
+    "type": "object",
+    "properties": {
+      "name": {
+        "type": "string"
+      },
+      "type": {
+        "type": "string"
+      }
+    }
+  },
+  "IForeignKey": {
+    "type": "object",
+    "properties": {
+      "referencingTable": {
+        "$ref": "#/components/schemas/ITable"
+      },
+      "referencingColumns": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/IColumn"
+        }
+      },
+      "referencedTable": {
+        "$ref": "#/components/schemas/ITable"
+      },
+      "referencedColumns": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/IColumn"
+        }
+      }
+    }
+  },
+  "IIndex": {
+    "type": "object",
+    "properties": {
+      "isUnique": {
+        "type": "boolean"
+      },
+      "columns": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/IColumn"
+        }
+      }
+    }
+  },
+  "IRow": {
+    "type": "array",
+    "items": {
+      "type": "object",
+      "properties": {
+        "column": {
+          "$ref": "#/components/schemas/IColumn"
+        },
+        "cell": {
+          "$ref": "#/components/schemas/ICell"
+        }
+      }
+    }
+  },
+  "ISchema": {
+    "type": "object",
+    "properties": {
+      "name": {
+        "type": "string"
+      },
+      "tables": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/ITable"
+        }
+      },
+      "foreignKeys": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/IForeignKey"
+        }
+      }
+    }
+  },
+  "IStoredSchemaDataSet": {
+    "type": "object",
+    "properties": {
+      "schema": {
+        "$ref": "#/components/schemas/ISchema"
+      },
+      "datasets": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/IStoredTableDataSet"
+        }
+      }
+    }
+  },
+  "IStoredTableDataSet": {
+    "type": "object",
+    "properties": {
+      "tableSchema": {
+        "$ref": "#/components/schemas/ITable"
+      },
+      "rows": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/IRow"
+        }
+      }
+    }
+  },
+  "ITable": {
+    "type": "object",
+    "properties": {
+      "name": {
+        "type": "string"
+      },
+      "columns": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/IColumn"
+        }
+      },
+      "indexes": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/IIndex"
+        }
+      }
+    }
+  }
+}
