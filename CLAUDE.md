@@ -33,7 +33,7 @@ Registering it twice, or together with `AddRelationalSchema`, gives the same doc
 
 **AOT:** `IsAotCompatible = true`. The schemas are built in code, anew on each call, without reflection.
 
-**Package validation:** `EnablePackageValidation = true` with `PackageValidationBaselineVersion = 0.1.0-preview.0.4.0`. Breaking API changes fail the build; `CompatibilitySuppressions.xml` holds the accepted removal of `StorageDataDocumentTransformer`.
+**Package validation:** `EnablePackageValidation = true` with `PackageValidationBaselineVersion = 0.1.0-preview.1.0.0`. Breaking API changes fail the build.
 
 **Publishing:** triggered by pushing a semver tag (e.g. `1.0.0`). The tag becomes the `PackageVersion`. The workflow publishes to both NuGet.org and GitHub Packages.
 
